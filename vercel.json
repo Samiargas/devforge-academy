@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm install",
+  "installCommand": "npm install --workspace=@devforge/shared --workspace=@devforge/web --include-workspace-root=false",
   "buildCommand": "npm run build -w @devforge/shared && npm run build -w @devforge/web",
   "outputDirectory": "apps/web/.next"
 }
