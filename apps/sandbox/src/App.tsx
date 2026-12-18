@@ -25,7 +25,7 @@ export function App() {
   if (isEmbedded) {
     return (
       <div style={{ padding: 8, fontSize: 12, color: '#94a3b8' }}>
-        DevForge Isolated Sandbox Runtime (JS/TS + Pyodide WASM)
+        Program-Academy Isolated Sandbox Runtime (JS/TS + Pyodide WASM)
       </div>
     );
   }
@@ -46,7 +46,7 @@ export function App() {
 
   return (
     <main style={{ maxWidth: 820, margin: '2rem auto', padding: '1rem' }}>
-      <h1 style={{ fontSize: 22, marginBottom: 8 }}>DevForge Isolated Sandbox (Vite + React SPA)</h1>
+      <h1 style={{ fontSize: 22, marginBottom: 8 }}>Program-Academy Isolated Sandbox (Vite + React SPA)</h1>
       <p style={{ color: '#94a3b8', marginBottom: 16 }}>
         Runtime aislado mediante Web Workers (JS/TS) y Pyodide WASM (Python) con timeout automático de 3s.
       </p>

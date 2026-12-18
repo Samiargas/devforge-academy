@@ -11,7 +11,7 @@ function hashPassword(password: string): string {
 }
 
 async function main() {
-  console.log('Seeding DevForge Academy database from SDD curriculum...');
+  console.log('Seeding Program-Academy database from SDD curriculum...');
 
   for (const badge of BADGE_CATALOG) {
     await prisma.badge.upsert({
@@ -126,7 +126,7 @@ async function main() {
     {
       email: 'admin@devforge.local',
       username: 'admin',
-      displayName: 'Admin DevForge',
+      displayName: 'Admin Program-Academy',
       role: 'ADMIN',
       xp: 2450,
       level: 7,

@@ -1,6 +1,6 @@
 {
-  "name": "DevForge Academy",
-  "short_name": "DevForge",
+  "name": "Program-Academy",
+  "short_name": "Program-Academy",
   "description": "Plataforma SDD de aprendizaje interactivo de desarrollo de software",
   "start_url": "/",
   "display": "standalone",

@@ -75,8 +75,8 @@ export async function buildApp(): Promise<FastifyInstance> {
     openapi: {
       openapi: '3.1.0',
       info: {
-        title: 'DevForge Academy API (SDD)',
-        description: 'REST API oficial de DevForge Academy — Spec-Driven Development',
+        title: 'Program-Academy API (SDD)',
+        description: 'REST API oficial de Program-Academy — Spec-Driven Development',
         version: '1.0.0',
       },
     },
@@ -121,7 +121,7 @@ export async function buildApp(): Promise<FastifyInstance> {
     await createSession(user.id, reply);
     await emailService.send({
       to: user.email,
-      subject: 'Bienvenido a DevForge Academy',
+      subject: 'Bienvenido a Program-Academy',
       body: `Hola ${user.displayName}, tu cuenta está lista para empezar a programar.`,
     });
 

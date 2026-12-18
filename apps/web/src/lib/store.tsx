@@ -102,7 +102,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [notifications, setNotifications] = useState<InAppNotification[]>([
     {
       id: 'welcome-1',
-      title: '¡Bienvenido a DevForge Academy!',
+      title: '¡Bienvenido a Program-Academy!',
       body: 'Usa Ctrl+K en cualquier momento para buscar lecciones, rutas o herramientas.',
       read: false,
       createdAt: new Date().toISOString(),
@@ -376,7 +376,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         verificationCode: generateCertificateCode(`${prev.preferences.displayName}:${pathSlug}`),
         pathSlug,
         pathTitle: prev.preferences.locale === 'es' ? path.titleEs : path.titleEn,
-        recipientName: user?.displayName || prev.preferences.displayName || 'Estudiante DevForge',
+        recipientName: user?.displayName || prev.preferences.displayName || 'Estudiante Program-Academy',
         issuedAt: new Date().toISOString(),
       };
       pushNotification('¡Certificado emitido!', `${cert.pathTitle} — Código ${cert.verificationCode}`);

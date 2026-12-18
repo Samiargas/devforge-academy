@@ -1,4 +1,4 @@
-# DevForge Academy
+# Program-Academy
 
 Plataforma web/PWA bilingüe (`es` / `en`) de aprendizaje interactivo de desarrollo de software diseñada y construida 100% mediante **SDD (Spec-Driven Development)** a partir de 100 requisitos verificables (`REQ-001` – `REQ-100`).
 

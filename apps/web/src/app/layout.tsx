@@ -6,7 +6,7 @@ import { CommandPalette } from '@/components/CommandPalette';
 import { OnboardingModal } from '@/components/OnboardingModal';
 
 export const metadata: Metadata = {
-  title: 'DevForge Academy — Aprendizaje Interactivo de Desarrollo de Software (SDD)',
+  title: 'Program-Academy — Aprendizaje Interactivo de Desarrollo de Software (SDD)',
   description:
     'Plataforma web/PWA bilingüe de desarrollo de software con rutas desde cero hasta arquitectura limpia, sandbox seguro JS/Python, SM-2 y Tutor IA Gemini.',
   manifest: '/manifest.webmanifest',

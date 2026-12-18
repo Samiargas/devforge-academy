@@ -21,8 +21,8 @@ export const BADGE_CATALOG: BadgeDefinition[] = [
     code: 'FIRST_LESSON',
     nameEs: 'Primer Código',
     nameEn: 'First Code',
-    descriptionEs: 'Completa tu primera lección en DevForge Academy.',
-    descriptionEn: 'Complete your first lesson in DevForge Academy.',
+    descriptionEs: 'Completa tu primera lección en Program-Academy.',
+    descriptionEn: 'Complete your first lesson in Program-Academy.',
     icon: 'rocket',
   },
   {

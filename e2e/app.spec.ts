@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('DevForge Academy SDD Acceptance (Gherkin Scenarios)', () => {
+test.describe('Program-Academy SDD Acceptance (Gherkin Scenarios)', () => {
   test('Scenario A & F: guest onboarding, Ctrl+K search, and theme/language switch', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByText('Bienvenido a DevForge Academy')).toBeVisible();
+    await expect(page.getByText('Bienvenido a Program-Academy')).toBeVisible();
 
     await page.getByRole('button', { name: 'Ir directo a las rutas' }).click();
-    await expect(page.getByText('DevForge Academy')).toBeVisible();
+    await expect(page.getByText('Program-Academy')).toBeVisible();
 
     // Open global search with Ctrl+K
     await page.keyboard.press('Control+k');

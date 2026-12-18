@@ -63,7 +63,7 @@ export function Navbar() {
               <Code2 className="h-4 w-4" />
             </span>
             <span className="hidden text-sm sm:inline">
-              Dev<span className="text-gradient-aurora">Forge</span>
+              Program-<span className="text-gradient-aurora">Academy</span>
             </span>
           </Link>
 

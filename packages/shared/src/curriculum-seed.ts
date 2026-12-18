@@ -49,7 +49,7 @@ Una **variable** es un contenedor con nombre que guarda un valor en memoria dura
 - Evita \`var\` en código moderno por su alcance confuso.
 
 \`\`\`javascript
-const nombre = "DevForge";
+const nombre = "Program-Academy";
 let puntos = 100;
 puntos = puntos + 50; // 150
 \`\`\`
@@ -70,7 +70,7 @@ A **variable** is a named container holding a value in memory while your program
 - Use \`let\` only when the value needs to change (e.g., a counter).
 
 \`\`\`javascript
-const name = "DevForge";
+const name = "Program-Academy";
 let points = 100;
 points = points + 50; // 150
 \`\`\`
@@ -973,7 +973,7 @@ En **SDD**, la especificación (\`SPEC.md\`, \`ARCHITECTURE.md\`, \`DATA_MODEL.m
 2. Luego congelas contratos de datos e interfaces.
 3. Finalmente implementas y validas con pruebas automatizadas contra el spec.
 
-> De hecho, ¡la propia plataforma DevForge Academy que estás usando ahora fue diseñada y construida siguiendo este proceso SDD!`,
+> De hecho, ¡la propia plataforma Program-Academy que estás usando ahora fue diseñada y construida siguiendo este proceso SDD!`,
             bodyEn: `# Spec-Driven Development (SDD) & SOLID
 
 In SDD, the formal specification (\`SPEC.md\`, \`ARCHITECTURE.md\`, \`DATA_MODEL.md\`) is the Single Source of Truth that drives design, implementation, and automated tests.`,

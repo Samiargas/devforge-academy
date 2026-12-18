@@ -26,7 +26,7 @@ function downloadCertificateSvg(cert: LocalCertificate) {
   </defs>
   <rect width="1000" height="680" fill="url(#bg)"/>
   <rect x="28" y="28" width="944" height="624" rx="24" fill="none" stroke="url(#accent)" stroke-width="4"/>
-  <text x="500" y="130" fill="#67e8f9" font-family="system-ui,sans-serif" font-size="22" font-weight="700" text-anchor="middle">DEVFORGE ACADEMY · CERTIFICADO VERIFICABLE</text>
+  <text x="500" y="130" fill="#67e8f9" font-family="system-ui,sans-serif" font-size="22" font-weight="700" text-anchor="middle">PROGRAM-ACADEMY · CERTIFICADO VERIFICABLE</text>
   <text x="500" y="235" fill="#ffffff" font-family="system-ui,sans-serif" font-size="46" font-weight="800" text-anchor="middle">${cert.recipientName}</text>
   <text x="500" y="310" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="22" text-anchor="middle">Ha completado satisfactoriamente la ruta de aprendizaje</text>
   <text x="500" y="385" fill="#34d399" font-family="system-ui,sans-serif" font-size="34" font-weight="700" text-anchor="middle">${cert.pathTitle}</text>

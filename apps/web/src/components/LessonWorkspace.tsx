@@ -226,7 +226,7 @@ export function LessonWorkspace({ lesson, module, prevLessonSlug, nextLessonSlug
         ref={iframeRef}
         src={`${sandboxUrl}/?embedded=1`}
         sandbox="allow-scripts"
-        title="DevForge Isolated Sandbox"
+        title="Program-Academy Isolated Sandbox"
         className="hidden"
       />
 

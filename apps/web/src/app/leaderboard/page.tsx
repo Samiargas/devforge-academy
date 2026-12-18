@@ -15,7 +15,7 @@ interface Entry {
 }
 
 const FALLBACK_BOARD: Entry[] = [
-  { username: 'admin', displayName: 'Admin DevForge', xp: 2450, level: 7, streakCurrent: 12 },
+  { username: 'admin', displayName: 'Admin Program-Academy', xp: 2450, level: 7, streakCurrent: 12 },
   { username: 'sofia_dev', displayName: 'Sofía Martínez', xp: 1620, level: 5, streakCurrent: 8 },
   { username: 'mateo_code', displayName: 'Mateo Rojas', xp: 980, level: 4, streakCurrent: 5 },
 ];

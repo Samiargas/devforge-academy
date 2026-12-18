@@ -32,7 +32,7 @@ export function OnboardingModal() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Bienvenida a DevForge Academy"
+      aria-label="Bienvenida a Program-Academy"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
     >
       <div className="glass-panel relative w-full max-w-lg overflow-hidden rounded-3xl shadow-glow">
@@ -45,7 +45,7 @@ export function OnboardingModal() {
 
           <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             {isEs ? 'Bienvenido a ' : 'Welcome to '}
-            <span className="text-gradient-aurora">DevForge Academy</span>
+            <span className="text-gradient-aurora">Program-Academy</span>
           </h2>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
             {isEs

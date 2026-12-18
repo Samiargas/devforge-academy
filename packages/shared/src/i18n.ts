@@ -60,7 +60,7 @@ export interface Dictionary {
 
 export const DICTIONARIES: Record<Locale, Dictionary> = {
   es: {
-    appName: 'DevForge Academy',
+    appName: 'Program-Academy',
     tagline: 'Aprende desarrollo de software desde cero hasta arquitectura profesional con práctica real.',
     nav: {
       home: 'Inicio',
@@ -118,7 +118,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
   },
   en: {
-    appName: 'DevForge Academy',
+    appName: 'Program-Academy',
     tagline: 'Learn software development from zero to production architecture with hands-on practice.',
     nav: {
       home: 'Home',
