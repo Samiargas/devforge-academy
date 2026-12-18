@@ -1,0 +1,41 @@
+{
+  "name": "devforge-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spec-Driven Development (SDD) Software Engineering Learning Platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,SANDBOX,WEB -c cyan,magenta,green \"npm run dev -w @devforge/api\" \"npm run dev -w @devforge/sandbox\" \"npm run dev -w @devforge/web\"",
+    "dev:api": "npm run dev -w @devforge/api",
+    "dev:sandbox": "npm run dev -w @devforge/sandbox",
+    "dev:web": "npm run dev -w @devforge/web",
+    "build": "npm run build -w @devforge/shared && npm run build -w @devforge/sandbox && npm run build -w @devforge/api && npm run build -w @devforge/web",
+    "typecheck": "npm run typecheck -w @devforge/shared && npm run typecheck -w @devforge/sandbox && npm run typecheck -w @devforge/api && npm run typecheck -w @devforge/web",
+    "lint": "eslint \"packages/*/src/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\"",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,css}\"",
+    "format:check": "prettier --check \"packages/*/src/**/*.{ts,tsx}\" \"apps/*/src/**/*.{ts,tsx}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:generate": "npm run db:generate -w @devforge/api",
+    "db:push": "npm run db:push -w @devforge/api",
+    "db:seed": "npm run db:seed -w @devforge/api"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.16.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

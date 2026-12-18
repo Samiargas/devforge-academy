@@ -1,0 +1,269 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String   @id @default(cuid())
+  email               String   @unique
+  username            String   @unique
+  displayName         String
+  passwordHash        String?
+  role                String   @default("STUDENT") // STUDENT | INSTRUCTOR | ADMIN
+  plan                String   @default("FREE")    // FREE | PRO
+  locale              String   @default("es")
+  theme               String   @default("dark")
+  dailyGoalMinutes    Int      @default(30)
+  xp                  Int      @default(0)
+  level               Int      @default(1)
+  streakCurrent       Int      @default(0)
+  streakLongest       Int      @default(0)
+  lastActiveDate      String?
+  aiRequestsToday     Int      @default(0)
+  aiQuotaResetAt      DateTime @default(now())
+  isProfilePublic     Boolean  @default(true)
+  onboardingCompleted Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  sessions            Session[]
+  oauthAccounts       OAuthAccount[]
+  lessonProgress      LessonProgress[]
+  submissions         ExerciseSubmission[]
+  badges              UserBadge[]
+  flashcardReviews    FlashcardReview[]
+  notes               Note[]
+  bookmarks           Bookmark[]
+  comments            Comment[]
+  notifications       Notification[]
+  aiMessages          AiMessage[]
+  certificates        Certificate[]
+  learningEvents      LearningEvent[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model OAuthAccount {
+  id                String @id @default(cuid())
+  userId            String
+  provider          String
+  providerAccountId String
+  user              User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model LearningPath {
+  id             String   @id
+  slug           String   @unique
+  titleEs        String
+  titleEn        String
+  descriptionEs  String
+  descriptionEn  String
+  level          String
+  order          Int
+  icon           String
+  estimatedHours Int
+  isPublished    Boolean  @default(true)
+  isPremium      Boolean  @default(false)
+  modules        Module[]
+  certificates   Certificate[]
+}
+
+model Module {
+  id              String       @id
+  pathId          String
+  slug            String
+  titleEs         String
+  titleEn         String
+  descriptionEs   String
+  descriptionEn   String
+  order           Int
+  miniProjectJson String?
+  path            LearningPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+  lessons         Lesson[]
+
+  @@unique([pathId, slug])
+}
+
+model Lesson {
+  id               String   @id
+  moduleId         String
+  slug             String   @unique
+  titleEs          String
+  titleEn          String
+  summaryEs        String
+  summaryEn        String
+  bodyEs           String
+  bodyEn           String
+  videoUrl         String?
+  order            Int
+  xpReward         Int      @default(50)
+  estimatedMinutes Int      @default(15)
+  quizJson         String   @default("[]")
+  exerciseJson     String?
+  flashcardsJson   String   @default("[]")
+  module           Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  progress         LessonProgress[]
+  comments         Comment[]
+  notes            Note[]
+  bookmarks        Bookmark[]
+}
+
+model LessonProgress {
+  id               String    @id @default(cuid())
+  userId           String
+  lessonId         String
+  status           String    @default("NOT_STARTED")
+  quizScore        Int?
+  exercisePassed   Boolean   @default(false)
+  timeSpentSeconds Int       @default(0)
+  completedAt      DateTime?
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson           Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+}
+
+model ExerciseSubmission {
+  id                  String   @id @default(cuid())
+  userId              String
+  exerciseId          String
+  code                String
+  language            String
+  passed              Boolean
+  passedCount         Int
+  totalCount          Int
+  runtimeMs           Int
+  sharedWithCommunity Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Badge {
+  id            String      @id @default(cuid())
+  code          String      @unique
+  nameEs        String
+  nameEn        String
+  descriptionEs String
+  descriptionEn String
+  icon          String
+  users         UserBadge[]
+}
+
+model UserBadge {
+  id         String   @id @default(cuid())
+  userId     String
+  badgeId    String
+  unlockedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge      Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeId])
+}
+
+model FlashcardReview {
+  id           String   @id @default(cuid())
+  userId       String
+  flashcardId  String
+  repetitions  Int      @default(0)
+  intervalDays Int      @default(1)
+  easeFactor   Float    @default(2.5)
+  nextReviewAt DateTime
+  lastQuality  Int      @default(0)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, flashcardId])
+}
+
+model Note {
+  id              String   @id @default(cuid())
+  userId          String
+  lessonId        String
+  contentMarkdown String
+  updatedAt       DateTime @updatedAt
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson          Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  lessonId  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+}
+
+model Certificate {
+  id               String       @id @default(cuid())
+  verificationCode String       @unique
+  userId           String
+  pathId           String
+  issuedAt         DateTime     @default(now())
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  path             LearningPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, pathId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  lessonId  String
+  userId    String
+  parentId  String?
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AiMessage {
+  id           String   @id @default(cuid())
+  userId       String
+  lessonSlug   String?
+  mode         String
+  role         String
+  content      String
+  providerMode String
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model LearningEvent {
+  id           String   @id @default(cuid())
+  userId       String?
+  eventType    String
+  lessonSlug   String?
+  metadataJson String   @default("{}")
+  createdAt    DateTime @default(now())
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+}

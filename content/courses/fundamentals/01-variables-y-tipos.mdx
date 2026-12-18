@@ -1,0 +1,25 @@
+---
+id: les-variables-tipos
+slug: variables-y-tipos
+path: fundamentals
+module: logica-y-variables
+titleEs: Variables, Constantes y Tipos de Datos
+titleEn: Variables, Constants & Data Types
+xpReward: 60
+estimatedMinutes: 15
+---
+
+# Variables, Constantes y Tipos de Datos
+
+Una **variable** es un contenedor con nombre que guarda un valor en memoria durante la ejecución de tu programa.
+
+## Regla de oro en JavaScript moderno
+- Usa `const` por defecto cuando el valor no necesite reasignarse.
+- Usa `let` únicamente cuando la variable deba cambiar (por ejemplo, un contador).
+- Evita `var` en código moderno por su alcance confuso.
+
+```javascript
+const nombre = "DevForge";
+let puntos = 100;
+puntos = puntos + 50; // 150
+```
